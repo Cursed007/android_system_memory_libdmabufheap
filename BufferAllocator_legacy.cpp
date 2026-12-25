@@ -117,6 +117,9 @@ BufferAllocator::BufferAllocator() {
         QueryIonHeaps();
 }
 
+// Keep the destructor available to prebuilt clients of the legacy ION ABI.
+BufferAllocator::~BufferAllocator() = default;
+
 int BufferAllocator::MapNameToIonMask(const std::string& heap_name, unsigned int ion_heap_mask,
                                       unsigned int ion_heap_flags) {
     if (!ion_heap_mask)
